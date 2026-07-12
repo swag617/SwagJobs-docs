@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwagJobs – Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:            #1a1a1a;
+    --bg-card:       #1e1e1e;
+    --bg-sidebar:    #212121;
+    --bg-active:     #1a1230;
+    --border:        #2a2a2a;
+    --border-dim:    #333;
+    --border-accent: #764ba2;
+    --purple:        #764ba2;
+    --blue:          #667eea;
+    --purple-muted:  #9b8ec4;
+    --purple-light:  #c0b3d8;
+    --text:          #e0e0e0;
+    --text-muted:    #999;
+    --text-dim:      #666;
+    --gold:          #f0c060;
+    --green:         #5fe05f;
+    --grad:          linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --font:          'Inter', sans-serif;
+    --mono:          'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { background: var(--bg); color: var(--text); font-family: var(--font); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .section-label span {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    white-space: nowrap;
+    opacity: 0.8;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-dim);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(118,75,162,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #667eea, #764ba2);
+    background-size: 300% 300%;
+    animation: gradientShift 8s ease infinite;
+  }
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, rgba(10,8,30,0.5) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .hero-title {
+    font-size: clamp(56px, 8vw, 84px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 2px 30px rgba(102,126,234,0.45);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+    max-width: 460px;
+    line-height: 1.55;
+  }
+  .hero-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ── CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr;     gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  .card {
+    background: var(--bg-active);
+    border: 1px solid var(--border-accent);
+    border-radius: 10px;
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--blue); }
+  a.card-link { text-decoration: none; color: inherit; display: block; height: 100%; }
+  a.card-link:hover .card { border-color: var(--blue); }
+  a.card-link .card { height: 100%; transition: border-color 0.2s, transform 0.15s; box-sizing: border-box; }
+  a.card-link:hover .card { transform: translateY(-2px); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad);
+    opacity: 0.7;
+  }
+  .card-icon { font-size: 28px; margin-bottom: 12px; display: block; line-height: 1; }
+  .card-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 7px; }
+  .card-desc { font-size: 12.5px; line-height: 1.65; color: var(--purple-muted); }
+  .card-desc strong { color: var(--text); font-weight: 600; }
+
+  /* ── WIDE CARD ── */
+  .wide-card {
+    background: var(--bg-active);
+    border: 1px solid var(--border-accent);
+    border-radius: 10px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .wide-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad);
+    opacity: 0.7;
+  }
+  .wide-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 40% 100% at 0% 50%, rgba(102,126,234,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .wide-text { flex: 1; }
+  .wide-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple-muted);
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .wide-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .wide-desc { font-size: 13px; line-height: 1.7; color: var(--purple-muted); max-width: 460px; }
+  .wide-desc strong { color: var(--text); font-weight: 600; }
+
+  .rarity-stack { display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+  .rarity-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .rdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .r-quartz   { border-color: rgba(220,220,220,0.2); color: #c0c0c0;             background: rgba(220,220,220,0.03); }
+  .r-quartz   .rdot { background: #c0c0c0; }
+  .r-emerald  { border-color: rgba(95,224,95,0.25);  color: var(--green);        background: rgba(95,224,95,0.04); }
+  .r-emerald  .rdot { background: var(--green); }
+  .r-sapphire { border-color: rgba(102,126,234,0.3); color: var(--blue);         background: rgba(102,126,234,0.05); }
+  .r-sapphire .rdot { background: var(--blue); }
+  .r-ruby     { border-color: rgba(220,60,60,0.3);   color: #f07070;             background: rgba(220,60,60,0.05); }
+  .r-ruby     .rdot { background: #e05555; box-shadow: 0 0 6px rgba(220,60,60,0.5); }
+  .r-amethyst { border-color: rgba(180,100,255,0.35); color: #c084fc;            background: rgba(180,100,255,0.06); }
+  .r-amethyst .rdot { background: #a855f7; box-shadow: 0 0 8px rgba(168,85,247,0.6); }
+
+  /* ── FOOTER BAR ── */
+  .footer-bar {
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 9px; }
+  .compat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    opacity: 0.7;
+  }
+  .ver-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .ver-chip {
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: rgba(102,126,234,0.08);
+    border: 1px solid rgba(118,75,162,0.25);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--purple-light);
+    font-family: var(--mono);
+  }
+  .footer-right { display: flex; gap: 28px; align-items: center; }
+  .stat-block { text-align: center; }
+  .stat-num {
+    font-size: 24px;
+    font-weight: 800;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    margin-top: 3px;
+  }
+
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: #252525;
+    color: var(--blue);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .hint {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #2e2e2e;
+    text-transform: uppercase;
+    padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-label">Minecraft Plugin &nbsp;·&nbsp; Paper 1.21+</div>
+      <div class="hero-title">SwagJobs</div>
+      <div class="hero-sub">Advanced jobs/profession plugin with per-action XP curves, a 10-tier prestige system, streak multipliers, and an admin-configurable rewards shop.</div>
+      <div class="hero-pills">
+        <span class="hero-pill">Paper 1.21+</span>
+        <span class="hero-pill">Java 17</span>
+        <span class="hero-pill">10 Jobs</span>
+        <span class="hero-pill">SwagAPI Powered</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE FEATURES -->
+  <div class="section-label"><span>Core Features</span></div>
+  <div class="grid-2">
+    <a class="card-link" href="./index.html#/core-features/job-types">
+      <div class="card">
+        <span class="card-icon">💼</span>
+        <div class="card-title">Ten Jobs</div>
+        <div class="card-desc"><strong>Miner, Lumberjack, Farmer, Fisher, Hunter, Builder, Enchanter, Smelter, Brewer, Crafter</strong> — each with its own per-action XP and money table.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/core-features/leveling">
+      <div class="card">
+        <span class="card-icon">📈</span>
+        <div class="card-title">Leveling & Progression</div>
+        <div class="card-desc">Configurable <strong>max level</strong> and XP curve, scaled by rank multipliers, prestige, and streak — reloadable without a restart.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/core-features/leveling">
+      <div class="card">
+        <span class="card-icon">✦</span>
+        <div class="card-title">10-Tier Prestige</div>
+        <div class="card-desc">Prestige up to <strong>10 times per job</strong> for permanent XP/money multipliers, job points, and — with SwagTags installed — automatic prestige tags.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/core-features/rewards">
+      <div class="card">
+        <span class="card-icon">🎁</span>
+        <div class="card-title">Prestige Shop</div>
+        <div class="card-desc">Spend earned <strong>job points</strong> on admin-configured items or command rewards, with optional per-player purchase limits.</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- STREAK SYSTEM -->
+  <div class="section-label"><span>Combo System</span></div>
+  <a href="./index.html#/core-features/leveling" style="text-decoration:none;color:inherit;display:block;">
+    <div class="wide-card" style="cursor:pointer;transition:border-color 0.2s,transform 0.15s;" onmouseover="this.style.borderColor='#667eea';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='';this.style.transform=''">
+      <div class="wide-text">
+        <div class="wide-tag">Diminishing Returns Curve</div>
+        <div class="wide-title">Streak Multiplier</div>
+        <div class="wide-desc">Chaining actions in the <strong>same job within 5 seconds</strong> builds a streak that boosts your money reward. Fast early gains taper off toward a hard cap so streaks stay meaningful without breaking the economy.</div>
+      </div>
+      <div class="rarity-stack">
+        <div class="rarity-pill r-quartz">  <span class="rdot"></span> Streak 0 &nbsp;→ 1.0x </div>
+        <div class="rarity-pill r-emerald"> <span class="rdot"></span> Streak 10 → 1.4x </div>
+        <div class="rarity-pill r-sapphire"><span class="rdot"></span> Streak 100 → 2.0x </div>
+        <div class="rarity-pill r-ruby">    <span class="rdot"></span> Streak 500 → 2.8x </div>
+        <div class="rarity-pill r-amethyst"><span class="rdot"></span> Streak 2000 → 4.0x </div>
+      </div>
+    </div>
+  </a>
+
+  <!-- PROTECTION SYSTEMS -->
+  <div class="section-label"><span>Protection & Fairness</span></div>
+  <div class="grid-3">
+    <a class="card-link" href="./index.html#/getting-started/configuration">
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <div class="card-title">Anti-Exploit Detection</div>
+        <div class="card-desc">Flags <strong>place-and-break farming loops</strong> (e.g. melon farms) and suppresses XP past a configurable cycle limit.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/getting-started/configuration">
+      <div class="card">
+        <span class="card-icon">🔥</span>
+        <div class="card-title">Smelter Caps</div>
+        <div class="card-desc"><strong>Rank-based limits</strong> on how many furnaces, blast furnaces, smokers, and brewing stands grant XP per player.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/permissions">
+      <div class="card">
+        <span class="card-icon">🏅</span>
+        <div class="card-title">Rank Multipliers</div>
+        <div class="card-desc">Permission-based ranks (<strong>Member → Flea</strong>) grant extra XP and larger smelter caps as players climb the ladder.</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- INTEGRATIONS -->
+  <div class="section-label"><span>Integrations</span></div>
+  <div class="grid-3">
+    <a class="card-link" href="./index.html#/getting-started/installation">
+      <div class="card">
+        <span class="card-icon">🔌</span>
+        <div class="card-title">SwagAPI</div>
+        <div class="card-desc"><strong>Required.</strong> Shared database, economy, player-data, and event-bus services — SwagJobs won't start without it.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/core-features/job-types">
+      <div class="card">
+        <span class="card-icon">🎣</span>
+        <div class="card-title">SwagFishing</div>
+        <div class="card-desc"><strong>Optional.</strong> Detects SwagFishing's custom fish rarities for Fisher XP, with a full vanilla-fishing fallback.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/admin-commands">
+      <div class="card">
+        <span class="card-icon">🏷️</span>
+        <div class="card-title">SwagTags</div>
+        <div class="card-desc"><strong>Optional.</strong> Automatically grants Novice/Expert/Master prestige tags at prestige 1, 5, and 10.</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- SERVER OWNERS -->
+  <div class="section-label"><span>Server Owner Tools</span></div>
+  <div class="grid-2">
+    <a class="card-link" href="./index.html#/admin-commands">
+      <div class="card">
+        <span class="card-icon">⚙️</span>
+        <div class="card-title">Admin Commands</div>
+        <div class="card-desc">Reload config, grant tags, adjust XP/levels/prestige, edit the shop, and debug player progress — all in-game. <span class="chip">/jobs</span> <span class="chip">/SwagJobsdev</span></div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/permissions">
+      <div class="card">
+        <span class="card-icon">🔑</span>
+        <div class="card-title">Permissions</div>
+        <div class="card-desc">Fine-grained permission nodes for reload, reset, tag granting, shop editing, and rank-tier multipliers.</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-bar">
+    <div class="footer-left">
+      <div class="compat-label">Compatibility</div>
+      <div class="ver-chips">
+        <span class="ver-chip">Paper 1.21+</span>
+        <span class="ver-chip">Spigot 1.21+</span>
+        <span class="ver-chip">Java 17+</span>
+        <span class="ver-chip">Requires SwagAPI</span>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="stat-block">
+        <div class="stat-num">10</div>
+        <div class="stat-lbl">Jobs</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">10</div>
+        <div class="stat-lbl">Max Prestige</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">100</div>
+        <div class="stat-lbl">Max Level</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">4x</div>
+        <div class="stat-lbl">Streak Cap</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint"><a href="./index.html#/getting-started/installation" style="color:#764ba2;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;">→ getting started</a> &nbsp;·&nbsp; <a href="./index.html#/core-features/job-types" style="color:#764ba2;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;">job types</a></div>
+</div>
+</body>
+</html>
